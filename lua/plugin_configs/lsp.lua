@@ -1,11 +1,11 @@
-local status, nvim_lsp = pcall(require, "lspconfig")
-if not status then
-  return
-end
-
-local protocol = require("vim.lsp.protocol")
-
-local util = require "lspconfig/util"
+require("mason-lspconfig").setup({
+  ensure_installed = {
+    "lua_ls",
+    "clangd",
+    "rust_analyzer",
+    "jdtls"
+  },
+})
 local on_attach = function(client, bufnr)
   -- format on save
   if client.server_capabilities.documentFormattingProvider then
@@ -21,12 +21,13 @@ end
 
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-nvim_lsp.clangd.setup({
+
+vim.lsp.config("clangd", {
   on_attach = on_attach,
   capabilities = capabilities,
 })
 
-nvim_lsp.lua_ls.setup({
+vim.lsp.config("lua_ls", {
   on_attach = on_attach,
   capabilities = capabilities,
 })
@@ -35,8 +36,7 @@ nvim_lsp.lua_ls.setup({
 
 vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
 -- No need to setup rust lsp because it has been configured in rusttools
---[[
-nvim_lsp.rust_analyzer.setup({
+vim.lsp.config("rust_analyzer", {
   on_attach = on_attach,
   capabilities = capabilities,
-}) ]]
+})

@@ -35,3 +35,4 @@ o.inccommand =
 o.completeopt = "menuone,noselect"
 o.splitbelow = true         -- When on, splitting a window will put the new window below the current one
 opt.termguicolors = true
+
