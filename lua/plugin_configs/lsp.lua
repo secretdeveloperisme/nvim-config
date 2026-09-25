@@ -5,38 +5,52 @@ require("mason-lspconfig").setup({
     "rust_analyzer",
     "jdtls"
   },
-})
-local on_attach = function(client, bufnr)
-  -- format on save
-  if client.server_capabilities.documentFormattingProvider then
-    vim.api.nvim_create_autocmd("BufWritePre", {
-      group = vim.api.nvim_create_augroup("Format", { clear = true }),
-      buffer = bufnr,
-      callback = function()
-        vim.lsp.buf.format()
-      end
-    })
-  end
-end
-
-local capabilities = require("cmp_nvim_lsp").default_capabilities()
-
-
-vim.lsp.config("clangd", {
-  on_attach = on_attach,
-  capabilities = capabilities,
+  automatic_enable = { exclude = { "rust_analyzer" } }
+});
+--[[ Enable inlay-hint neovim > 0.10  ]]
+-- Auto-enable inlay hints on LspAttach
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client:supports_method("textDocument/inlayHint") then
+      vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+    end
+  end,
 })
 
-vim.lsp.config("lua_ls", {
-  on_attach = on_attach,
-  capabilities = capabilities,
+-- User commands
+vim.api.nvim_create_user_command("InlayHintsToggle", function()
+  vim.lsp.inlay_hint.enable(
+    not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }),
+    { bufnr = 0 }
+  )
+end, {})
+
+vim.api.nvim_create_user_command("InlayHintsEnable", function()
+  vim.lsp.inlay_hint.enable(true, { bufnr = 0 })
+end, {})
+
+vim.api.nvim_create_user_command("InlayHintsDisable", function()
+  vim.lsp.inlay_hint.enable(false, { bufnr = 0 })
+end, {})
+local inlay_hints_group = vim.api.nvim_create_augroup('FixInlayHints', { clear = true })
+
+vim.api.nvim_create_autocmd({ 'InsertEnter' }, {
+  group = inlay_hints_group,
+  callback = function()
+    -- Temporarily turn off inlay hints while typing to prevent boundary mismatch errors
+    if vim.lsp.inlay_hint then
+      vim.lsp.inlay_hint.enable(false, { bufnr = 0 })
+    end
+  end,
 })
 
--- Enable inlay-hint neovim > 0.10
-
-vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
--- No need to setup rust lsp because it has been configured in rusttools
-vim.lsp.config("rust_analyzer", {
-  on_attach = on_attach,
-  capabilities = capabilities,
+vim.api.nvim_create_autocmd({ 'InsertLeave' }, {
+  group = inlay_hints_group,
+  callback = function()
+    -- Re-enable and fresh-render them cleanly upon exiting insert mode
+    if vim.lsp.inlay_hint then
+      vim.lsp.inlay_hint.enable(true, { bufnr = 0 })
+    end
+  end,
 })
