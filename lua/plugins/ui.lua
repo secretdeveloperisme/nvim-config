@@ -150,6 +150,9 @@ return {
       'lewis6991/gitsigns.nvim',     -- OPTIONAL: for git status
       'nvim-tree/nvim-web-devicons', -- OPTIONAL: for file icons
     },
+    opts = {
+      exclude_name = {'nvim'}
+    },
     keys = {
       -- Move to previous/next
       { '<A-,>',      '<Cmd>BufferPrevious<CR>' },
