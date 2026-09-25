@@ -40,6 +40,8 @@ Neovim needs a special font to show the special symbols, icons also so we have t
 | 32  | dap-ui               ![github_stars](https://img.shields.io/github/stars/rcarriga/nvim-dap-ui)          | [rcarriga/nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui)         | UI for the Debug Adapter Protocol in Neovim.                                 |
 | 33  | nvim-dap             ![github_stars](https://img.shields.io/github/stars/mfussenegger/nvim-dap)          | [mfussenegger/nvim-dap](https://github.com/mfussenegger/nvim-dap)       | Debug Adapter Protocol client implementation for Neovim.                     |
 | 34  | rustaceanvim         ![github_stars](https://img.shields.io/github/stars/mrcjkb/rustaceanvim)          | [mrcjkb/rustaceanvim](https://github.com/mrcjkb/rustaceanvim)           | Rust-specific configurations and features for Neovim.                        |
+| 35  | trouble         ![github_stars](https://img.shields.io/github/stars/folke/trouble.nvim)          | [folke/trouble.nvim](https://github.com/folke/trouble.nvim)           |A pretty list for showing diagnostics, references, telescope results, quickfix and location lists.   |
+| 36  | mason-lspconfig         ![github_stars](https://img.shields.io/github/stars/mason-org/mason-lspconfig.nvim)     | [mason-org/mason-lspconfig.nvim](https://github.com/mason-org/mason-lspconfig.nvim)        |Extension to mason.nvim that makes it easier to use lspconfig with mason.nvim |
 
 ## Install 
 ### 1. Plugin manager
