@@ -28,6 +28,12 @@ yi({"     Copy inside (){}""
 <C-o>   Jump backward to previous cursor position
 <C-i>   Jump forward to newer cursor position
 
+Multi-cusors map
+
+Q or <C-LeftMouse>  Place multi cursors
+* -> Q -> n -> Q    Select text and jump to next match
+* -> zqn or zq*     Place cursor at all occurrences
+<Esc>               Clear all cursors
 ]]
 local function map(mode, lhs, rhs, desc, unique)
   local key_options = {silent = true, desc = desc}
@@ -84,5 +90,11 @@ map('i', '<C-k>', '<C-o>k', "Move up one line in insert mode")
 map('i', '<C-h>', '<C-o>h', "Move cursor to previous character in insert mode")
 map('i', '<C-l>', '<C-o>l', "Move cursor to next character in insert mode")
 
--- Clear search result
-map("n", "<Esc>", "<Esc>:noh<CR>")
+-- Clear
+map("n", "<Esc>", function ()
+  -- Clear search result 
+  vim.cmd('nohlsearch')
+  -- Clear all cursors
+  local ns = vim.api.nvim_create_namespace('nvim.multicursor')
+  vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end)
