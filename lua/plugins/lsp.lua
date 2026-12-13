@@ -9,6 +9,7 @@ return {
     opts = {
       ensure_installed = {
         "lua-language-server",
+        "bash-language-server",
         "clangd",
         "rust-analyzer",
         "jdtls"
