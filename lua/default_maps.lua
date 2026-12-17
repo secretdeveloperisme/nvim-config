@@ -28,7 +28,10 @@ yi({"     Copy inside (){}""
 <C-o>   Jump backward to previous cursor position
 <C-i>   Jump forward to newer cursor position
 
-Multi-cusors map
+f"      Jump forward tg the next double quotes
+F"      Jump backward to the previous double quotes
+
+ Multi-cusors map
 
 Q or <C-LeftMouse>  Place multi cursors
 * -> Q -> n -> Q    Select text and jump to next match
